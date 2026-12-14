@@ -87,13 +87,3 @@ examples/site/  small illustrative HTML pages
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## Project scope and engineering notes
-
-> **Project focus:** Explainable website-quality scanner that audits pages and produces portable reports.
-
-The project includes a Python scanner and a browser demo. Keep server-side crawling capabilities distinct from browser-only checks, and document crawl limits, request safety, report export and the exact deployment mode.
-
-### Verification status
-
-Build, automated tests, accessibility, responsive behaviour, deployment availability and Lighthouse metrics must be recorded from an actual run. No score or live availability is asserted until measured.
