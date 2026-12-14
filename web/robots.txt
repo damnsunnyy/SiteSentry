@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://damnsunnyy.github.io/SiteSentry/sitemap.xml
