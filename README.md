@@ -86,6 +86,10 @@ src/sitesentry/
 examples/site/  small illustrative HTML pages
 ```
 
+## Continuous integration
+
+GitHub Actions tests supported Python versions, runs unit tests, checks undefined names with Ruff, verifies dependency consistency, builds wheel/source distributions, compiles the package, and smoke-tests the installed CLI.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
