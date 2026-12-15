@@ -41,3 +41,5 @@ jobs:
           python -m build
       - name: Compile package
         run: python -m compileall -q src
+      - name: Smoke-test installed CLI
+        run: sitesentry --help
