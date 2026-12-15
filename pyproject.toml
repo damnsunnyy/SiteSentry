@@ -21,4 +21,4 @@ sitesentry = "sitesentry.cli:main"
 where = ["src"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "ruff>=0.8"]
