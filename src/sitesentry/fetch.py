@@ -2,7 +2,7 @@
 from collections import deque
 from urllib.robotparser import RobotFileParser
 from urllib.error import HTTPError, URLError
-from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.parse import urldefrag, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .parser import PageParser
