@@ -1,6 +1,5 @@
 """Explainable, small checks for basic discoverability and accessibility."""
 from dataclasses import asdict, dataclass
-from urllib.parse import urlparse
 
 
 @dataclass
