@@ -1,5 +1,7 @@
 # SiteSentry
 
+[![Python quality](https://github.com/damnsunnyy/SiteSentry/actions/workflows/python-quality.yml/badge.svg)](https://github.com/damnsunnyy/SiteSentry/actions/workflows/python-quality.yml) [![Stars](https://img.shields.io/github/stars/damnsunnyy/SiteSentry?style=flat-square)](https://github.com/damnsunnyy/SiteSentry/stargazers) [![Issues](https://img.shields.io/github/issues/damnsunnyy/SiteSentry?style=flat-square)](https://github.com/damnsunnyy/SiteSentry/issues) [![Last commit](https://img.shields.io/github/last-commit/damnsunnyy/SiteSentry?style=flat-square)](https://github.com/damnsunnyy/SiteSentry/commits/main)
+
 **Live demo:** [https://damnsunnyy.github.io/SiteSentry/](https://damnsunnyy.github.io/SiteSentry/)
 
 **An explainable website quality scanner that produces a report you can act on.** SiteSentry crawls a small part of a public website, checks baseline HTML accessibility and discoverability signals, and exports a self-contained HTML or JSON report.
