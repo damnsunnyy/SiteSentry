@@ -32,7 +32,7 @@ def check_internal_links(pages, robots, workers=8, limit=100):
             try:
                 status, _, _, _ = future.result()
                 results[target] = status
-            except Exception as exc:
+            except Exception:
                 results[target] = 0
     findings = []
     for target, status in results.items():
