@@ -94,4 +94,7 @@ class PageParser(HTMLParser):
 
     def finish(self):
         self.title = " ".join(self.title.split())
+        for form in self.forms:
+            for field in form["fields"]:
+                field["labelled"] = bool(field["labelled"] or (field.get("id") and field["id"] in self.labels))
         return self
