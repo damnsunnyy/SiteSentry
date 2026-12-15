@@ -1,6 +1,5 @@
 """Bounded, same-host HTML crawler."""
 from collections import deque
-from html.parser import HTMLParser
 from urllib.robotparser import RobotFileParser
 from urllib.error import HTTPError, URLError
 from urllib.parse import urldefrag, urljoin, urlparse
