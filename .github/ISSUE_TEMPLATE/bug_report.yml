@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible SiteSentry issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Observed behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Safe reproduction steps
+      description: Prefer a local fixture or a public test page; do not include private targets.
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized traceback
