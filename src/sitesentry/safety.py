@@ -9,9 +9,18 @@ class UnsafeTarget(ValueError):
 
 
 def validate_public_url(url: str) -> str:
-    parsed = urlparse(url)
-    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+    if not isinstance(url, str) or not url or any(ord(character) < 32 for character in url):
+        raise UnsafeTarget("Provide a non-empty URL without control characters.")
+    try:
+        parsed = urlparse(url)
+        host_value = parsed.hostname
+        port = parsed.port
+    except ValueError as exc:
+        raise UnsafeTarget("The URL contains an invalid host or port.") from exc
+    if parsed.scheme not in {"http", "https"} or not host_value:
         raise UnsafeTarget("Use a complete public http:// or https:// URL.")
+    if port is not None and not 1 <= port <= 65535:
+        raise UnsafeTarget("The URL port must be between 1 and 65535.")
     if parsed.username or parsed.password:
         raise UnsafeTarget("URLs containing usernames or passwords are not accepted.")
     host = parsed.hostname.rstrip(".").lower()
