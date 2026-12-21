@@ -107,3 +107,20 @@ def test_audit_page_handles_failed_http_response_without_parser():
 def test_score_findings_never_exceeds_bounds():
     assert score_findings([]) == 100
     assert score_findings([type("Finding", (), {"severity": "critical"})() for _ in range(10)]) == 0
+
+
+@pytest.mark.parametrize("url", [
+    "https://example.com:99999/",
+    "https://example.com:not-a-port/",
+    "https://example.com/\nheader-injection",
+    "",
+    None,
+])
+def test_public_url_rejects_malformed_url_values(url):
+    with pytest.raises(UnsafeTarget):
+        validate_public_url(url)
+
+
+def test_public_url_accepts_explicit_valid_port(monkeypatch):
+    monkeypatch.setattr(socket, "getaddrinfo", lambda *args, **kwargs: dns_result("93.184.216.34"))
+    assert validate_public_url("https://example.com:8443/docs") == "https://example.com:8443/docs"
